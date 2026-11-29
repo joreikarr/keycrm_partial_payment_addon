@@ -4,7 +4,7 @@
 // @name:uk      ZULU — помічник CRM
 // @name:en      ZULU — CRM assistant
 // @namespace    company.internal
-// @version      2.0.0
+// @version      2.0.1
 // @description  Часткова оплата, нотатки угод, копіювання імені та дедлайни о 22:00.
 // @match        https://*.keycrm.app/*
 // @grant        none
@@ -28,9 +28,10 @@
   }
   function remember(data, depth = 0) {
     if (!data || typeof data !== 'object' || depth > 9) return;
+    const noteKey = Object.prototype.hasOwnProperty.call(data, 'manager_comment') ? 'manager_comment' : 'note';
     if (!Array.isArray(data) && Number.isInteger(Number(data.id)) && Number(data.id) > 0 &&
-        Object.prototype.hasOwnProperty.call(data, 'note') && (data.note === null || typeof data.note === 'string')) {
-      notes.set(String(data.id), data.note || '');
+        Object.prototype.hasOwnProperty.call(data, noteKey) && (data[noteKey] === null || typeof data[noteKey] === 'string')) {
+      notes.set(String(data.id), data[noteKey] || '');
     }
     for (const value of Object.values(data)) if (value && typeof value === 'object') remember(value, depth + 1);
     schedule();

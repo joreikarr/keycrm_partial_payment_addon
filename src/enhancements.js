@@ -12,9 +12,10 @@
   }
   function remember(data, depth = 0) {
     if (!data || typeof data !== 'object' || depth > 9) return;
+    const noteKey = Object.prototype.hasOwnProperty.call(data, 'manager_comment') ? 'manager_comment' : 'note';
     if (!Array.isArray(data) && Number.isInteger(Number(data.id)) && Number(data.id) > 0 &&
-        Object.prototype.hasOwnProperty.call(data, 'note') && (data.note === null || typeof data.note === 'string')) {
-      notes.set(String(data.id), data.note || '');
+        Object.prototype.hasOwnProperty.call(data, noteKey) && (data[noteKey] === null || typeof data[noteKey] === 'string')) {
+      notes.set(String(data.id), data[noteKey] || '');
     }
     for (const value of Object.values(data)) if (value && typeof value === 'object') remember(value, depth + 1);
     schedule();

@@ -7,7 +7,7 @@ const header = `// ==UserScript==
 // @name:uk      ZULU — помічник CRM
 // @name:en      ZULU — CRM assistant
 // @namespace    company.internal
-// @version      2.0.0
+// @version      2.0.1
 // @description  Часткова оплата, нотатки угод, копіювання імені та дедлайни о 22:00.
 // @match        https://*.keycrm.app/*
 // @grant        none

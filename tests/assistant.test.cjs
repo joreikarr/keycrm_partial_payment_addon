@@ -8,7 +8,7 @@ function fixture(){
  const dom=new JSDOM('<body><div class="lead-card" data-id="42"><div class="lead-content"><div class="lead-client-name">Іван Петренко</div></div></div></body>',{url:'https://zulu.keycrm.app/app/leads',runScripts:'outside-only',pretendToBeVisual:true});
  const w=dom.window;w.CSS={escape:s=>s};w.Element.prototype.getClientRects=function(){return this.closest('[aria-hidden="true"]')?[]:[{}]};
  let copied='';Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async s=>{copied=s}}});
- let data={data:[{id:42,note:'<p>Важлива нотатка</p><img src=x onerror="alert(1)"><script>bad()</script>'}]};
+ let data={data:[{id:42,manager_comment:'<p>Важлива нотатка</p><img src=x onerror="alert(1)"><script>bad()</script>'}]};
  w.fetch=async()=>({ok:true,url:'https://zulu.api.keycrm.app/api/leads',clone:()=>({json:async()=>data})});
  w.eval(script);
  return{dom,w,copied:()=>copied,setData:v=>{data=v}};
